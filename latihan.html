@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografik Panduan - Gemini Academy 2025 Batch 2</title>
+
+  <!-- Tailwind & Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fa;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      height: 320px;
+      max-height: 400px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+
+    /* Tailwind inline utility replacement for flowchart step */
+    .flowchart-step {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+      border-bottom: 4px solid #00aeef;
+      min-height: 100px;
+    }
+
+    .flowchart-step:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+
+  <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-3xl md:text-5xl font-bold text-blue-600 mb-2">Infografik Panduan Gemini Academy 2025</h1>
+      <p class="text-lg md:text-xl text-gray-600">Panduan Visual Menuju Sertifikasi (Batch 2)</p>
+    </header>
+
+    <main class="space-y-8">
+
+      <!-- Tiga Kunci Sukses -->
+      <section class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-700">Tiga Kunci Sukses Utama Anda</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div class="bg-blue-50 rounded-lg p-6 shadow-inner">
+            <div class="text-6xl font-extrabold text-blue-600">9</div>
+            <h3 class="text-xl font-semibold mt-2">Langkah Program</h3>
+            <p class="text-gray-600 mt-1">Selesaikan semua 9 langkah wajib untuk tuntas.</p>
+          </div>
+          <div class="bg-red-50 rounded-lg p-6 shadow-inner">
+            <div class="text-6xl font-extrabold text-red-600">1</div>
+            <h3 class="text-xl font-semibold mt-2">Ujian Wajib</h3>
+            <p class="text-gray-600 mt-1">Lulus Ujian Gemini Certified Educator.</p>
+          </div>
+          <div class="bg-green-50 rounded-lg p-6 shadow-inner">
+            <div class="text-6xl font-extrabold text-green-600">50</div>
+            <h3 class="text-xl font-semibold mt-2">Peserta Pengimbasan</h3>
+            <p class="text-gray-600 mt-1">Minimal 50 peserta dengan akun belajar.id.</p>
+          </div>
+        </div>
+
+        <p class="text-center text-gray-700 mt-6">
+          Menyelesaikan <strong>9 Langkah Program</strong>, <strong>Lulus Ujian</strong>, dan <strong>Pengimbasan 50 Peserta</strong>
+          adalah syarat mutlak untuk mendapatkan sertifikat partisipasi dan sertifikat Google.
+        </p>
+      </section>
+
+      <!-- Diagram Program -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <section class="bg-white rounded-lg shadow-xl p-6">
+          <h2 class="text-2xl font-bold text-center mb-4 text-gray-700">Komposisi 9 Langkah Program</h2>
+          <p class="text-center text-gray-600 mb-4">Program ini terbagi menjadi tiga komponen utama.</p>
+          <div class="chart-container">
+            <canvas id="alurProgramChart"></canvas>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-xl p-6">
+          <h2 class="text-2xl font-bold text-center mb-4 text-gray-700">Fokus Materi Modul</h2>
+          <p class="text-center text-gray-600 mb-4">Tiga modul inti untuk penguasaan AI yang aman dan efektif.</p>
+          <div class="chart-container">
+            <canvas id="materiChart"></canvas>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-xl p-6">
+          <h2 class="text-2xl font-bold text-center mb-4 text-gray-700">Aturan Program (Wajib Tahu!)</h2>
+          <ul class="space-y-4 mt-6">
+            <li class="flex items-start">
+              <span class="text-2xl mr-3">🗓️</span>
+              <div>
+                <h3 class="font-semibold text-lg">Kehadiran Sesi</h3>
+                <p class="text-gray-600">Tidak wajib hadir live. Tonton rekaman YouTube dan isi daftar hadir.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span class="text-2xl mr-3">❌</span>
+              <div>
+                <h3 class="font-semibold text-lg">Data Pendaftaran</h3>
+                <p class="text-gray-600">Tidak bisa diubah. Data dianggap final.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span class="text-2xl mr-3">ℹ️</span>
+              <div>
+                <h3 class="font-semibold text-lg">Kesalahan Email</h3>
+                <p class="text-gray-600">Tetap bisa ikut. Fokus pada ujian dan pengimbasan.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span class="text-2xl mr-3">🔒</span>
+              <div>
+                <h3 class="font-semibold text-lg">Keamanan Data</h3>
+                <p class="text-gray-600">Akun Belajar.id memiliki perlindungan data dan tidak digunakan untuk iklan.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Alur Ujian -->
+      <section class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-center mb-2 text-gray-700">Alur Ujian dan Pengimbasan</h2>
+        <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Ikuti urutan alur ini untuk pelaporan dan pengajuan sertifikat.</p>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+          <div class="flowchart-step flex-1">
+            <span class="text-3xl mb-2">1️⃣</span>
+            <h3 class="font-semibold">Ujian Mandiri</h3>
+            <p class="text-sm text-gray-600">Ambil ujian lalu laporkan hasil di <code>bit.ly/laporujianga25b2</code>.</p>
+          </div>
+          <div class="text-4xl text-blue-500 hidden md:block">➡️</div>
+
+          <div class="flowchart-step flex-1 border-b-4 border-red-600">
+            <span class="text-3xl mb-2">2️⃣</span>
+            <h3 class="font-semibold">Pengimbasan</h3>
+            <p class="text-sm text-gray-600">Latih min. 50 peserta, minta mereka lapor dengan ID Trainer Anda.</p>
+          </div>
+          <div class="text-4xl text-blue-500 hidden md:block">➡️</div>
+
+          <div class="flowchart-step flex-1 border-b-4 border-yellow-500">
+            <span class="text-3xl mb-2">3️⃣</span>
+            <h3 class="font-semibold">Cek Dashboard</h3>
+            <p class="text-sm text-gray-600">Pastikan laporan Anda masuk di <code>bit.ly/hasilujianga25b2</code>.</p>
+          </div>
+          <div class="text-4xl text-blue-500 hidden md:block">➡️</div>
+
+          <div class="flowchart-step flex-1 border-b-4 border-green-600">
+            <span class="text-3xl mb-2">4️⃣</span>
+            <h3 class="font-semibold">Ajukan Sertifikat</h3>
+            <p class="text-sm text-gray-600">Isi form final di <code>bit.ly/pengajuansertifikatga25b2</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart Tautan -->
+      <section class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-center mb-2 text-gray-700">Kategori Tautan Penting</h2>
+        <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+          Portal utama <code>bit.ly/portalga25b2</code> menjadi pusat semua tautan di bawah ini.
+        </p>
+        <div class="chart-container" style="max-width: 900px; height: 350px;">
+          <canvas id="tautanChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Panduan Teknis -->
+      <section class="bg-white rounded-lg shadow-xl p-6 md:p-8 text-center">
+        <h2 class="text-2xl font-bold mb-6 text-gray-700">Panduan Teknis Resmi</h2>
+        <p class="text-gray-600 mb-6 max-w-3xl mx-auto">Butuh bantuan teknis lebih lanjut? Gunakan tautan berikut:</p>
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+          <a href="https://support.google.com/gemini/?hl=en#topic=" target="_blank"
+             class="w-full md:w-1/3 bg-blue-600 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-blue-700 transition-transform hover:scale-105">
+            Tutorial Gemini
+          </a>
+          <a href="https://support.google.com/notebooklm#topic=16164070" target="_blank"
+             class="w-full md:w-1/3 bg-gray-700 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-gray-800 transition-transform hover:scale-105">
+            Tutorial NotebookLM
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center text-gray-500 mt-12 py-6 border-t border-gray-300">
+      Infografik ini dibuat untuk membantu peserta Gemini Academy 2025 Batch 2.
+    </footer>
+
+  </div>
+
+  <!-- Chart.js Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const palette = ['#00AEEF', '#ED1C24', '#FBB03B', '#8DC63F', '#5F4B8B'];
+
+      const createChart = (id, type, labels, data, bgColors, options = {}) => {
+        new Chart(document.getElementById(id), {
+          type,
+          data: { labels, datasets: [{ data, backgroundColor: bgColors, borderColor: '#FFF', borderWidth: 3 }] },
+          options: Object.assign({ responsive: true, maintainAspectRatio: false }, options)
+        });
+      };
+
+      createChart('alurProgramChart', 'doughnut',
+        ['Pelatihan (Sesi 1 & 2)', 'Ujian Mandiri', 'Pengimbasan & Lapor'],
+        [6, 2, 1],
+        [palette[0], palette[1], palette[3]],
+        { plugins: { legend: { position: 'bottom' } } }
+      );
+
+      createChart('materiChart', 'pie',
+        ['Modul 01: Pengantar KA', 'Modul 02: KA Aman & AAA Framework', 'Modul 03: Gemini & Prompting'],
+        [1, 1, 1],
+        [palette[0], palette[2], palette[4]],
+        { plugins: { legend: { position: 'bottom' } } }
+      );
+
+      createChart('tautanChart', 'bar',
+        ['Portal/Info', 'Komunikasi', 'Daftar Hadir', 'Dashboard/Rekap', 'Panduan Teknis'],
+        [2, 1, 2, 3, 2],
+        palette,
+        {
+          indexAxis: 'y',
+          scales: { x: { beginAtZero: true } },
+          plugins: { legend: { display: false } }
+        }
+      );
+    });
+  </script>
+</body>
+</html>
