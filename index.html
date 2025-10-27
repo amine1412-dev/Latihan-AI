@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penilaian & Absensi Siswa per Kelas</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8fafc;
+    margin: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #1e40af;
+  }
+  .container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #cbd5e1;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #1d4ed8;
+    color: white;
+  }
+  input, select, button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+  }
+  button {
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    border: none;
+  }
+  button:hover {
+    background-color: #1e40af;
+  }
+  .actions {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media print {
+    .actions { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📘 Penilaian & Absensi Siswa per Kelas</h1>
+
+  <div class="actions">
+    <input type="text" id="namaKelas" placeholder="Nama kelas (misal: 7A)">
+    <button onclick="tambahKelas()">Tambah Kelas</button>
+    <select id="pilihKelas" onchange="gantiKelas()"></select>
+  </div>
+
+  <div class="actions">
+    <input type="text" id="namaSiswa" placeholder="Nama siswa">
+    <button onclick="tambahSiswa()">Tambah Siswa</button>
+
+    <input type="text" id="namaPenilaian" placeholder="Nama Penilaian (misal: UTS)">
+    <button onclick="tambahPenilaian()">Tambah Penilaian</button>
+
+    <input type="text" id="namaPertemuan" placeholder="Pertemuan ke-">
+    <button onclick="tambahPertemuan()">Tambah Pertemuan</button>
+
+    <input type="file" id="fileExcel" accept=".xlsx, .xls">
+    <button onclick="importExcel()">📥 Import Excel</button>
+
+    <button onclick="exportExcel()">💾 Export Excel</button>
+    <button onclick="resetData()">🔁 Reset Data Kelas</button>
+    <button onclick="window.print()">🖨️ Cetak</button>
+  </div>
+
+  <table id="tabelData">
+    <thead>
+      <tr id="headerRow">
+        <th>Nama Siswa</th>
+      </tr>
+    </thead>
+    <tbody id="tabelBody"></tbody>
+  </table>
+</div>
+
+<!-- Library XLSX -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script>
+let semuaData = JSON.parse(localStorage.getItem("semuaKelas")) || {};
+let kelasAktif = null;
+
+function simpanData() {
+  localStorage.setItem("semuaKelas", JSON.stringify(semuaData));
+}
+
+function renderKelas() {
+  const select = document.getElementById("pilihKelas");
+  select.innerHTML = "";
+  Object.keys(semuaData).forEach(k => {
+    const option = document.createElement("option");
+    option.value = k;
+    option.textContent = k;
+    select.appendChild(option);
+  });
+  if (kelasAktif && semuaData[kelasAktif]) select.value = kelasAktif;
+}
+
+function tambahKelas() {
+  const nama = document.getElementById("namaKelas").value.trim();
+  if (!nama) return alert("Masukkan nama kelas!");
+  if (semuaData[nama]) return alert("Kelas sudah ada!");
+  semuaData[nama] = { siswa: [], penilaian: [], pertemuan: [] };
+  kelasAktif = nama;
+  simpanData();
+  renderKelas();
+  renderTabel();
+  document.getElementById("namaKelas").value = "";
+}
+
+function gantiKelas() {
+  const val = document.getElementById("pilihKelas").value;
+  kelasAktif = val;
+  renderTabel();
+}
+
+function renderTabel() {
+  if (!kelasAktif || !semuaData[kelasAktif]) return;
+  const data = semuaData[kelasAktif];
+  const header = document.getElementById("headerRow");
+  header.innerHTML = "<th>Nama Siswa</th>";
+  data.penilaian.forEach((p, i) => {
+    header.innerHTML += `<th>${p}<br><button onclick="hapusPenilaian(${i})">❌</button></th>`;
+  });
+  data.pertemuan.forEach((p, i) => {
+    header.innerHTML += `<th>${p}<br><button onclick="hapusPertemuan(${i})">❌</button></th>`;
+  });
+  header.innerHTML += `<th>Aksi</th>`;
+
+  const body = document.getElementById("tabelBody");
+  body.innerHTML = "";
+  data.siswa.forEach((s, i) => {
+    let row = `<tr><td contenteditable="true" onblur="editNama(${i}, this.innerText)">${s.nama}</td>`;
+    data.penilaian.forEach((_, j) => {
+      row += `<td contenteditable="true" onblur="editNilai(${i}, ${j}, this.innerText)">${s.nilai[j] || ""}</td>`;
+    });
+    data.pertemuan.forEach((_, j) => {
+      row += `<td contenteditable="true" onblur="editAbsensi(${i}, ${j}, this.innerText)">${s.absen[j] || ""}</td>`;
+    });
+    row += `<td><button onclick="hapusSiswa(${i})">Hapus</button></td></tr>`;
+    body.innerHTML += row;
+  });
+}
+
+function tambahSiswa() {
+  if (!kelasAktif) return alert("Pilih kelas dulu!");
+  const nama = document.getElementById("namaSiswa").value.trim();
+  if (!nama) return alert("Masukkan nama siswa!");
+  const data = semuaData[kelasAktif];
+  data.siswa.push({ nama, nilai: Array(data.penilaian.length).fill(""), absen: Array(data.pertemuan.length).fill("") });
+  simpanData();
+  renderTabel();
+  document.getElementById("namaSiswa").value = "";
+}
+
+function tambahPenilaian() {
+  if (!kelasAktif) return alert("Pilih kelas dulu!");
+  const nama = document.getElementById("namaPenilaian").value.trim();
+  if (!nama) return alert("Masukkan nama penilaian!");
+  const data = semuaData[kelasAktif];
+  data.penilaian.push(nama);
+  data.siswa.forEach(s => s.nilai.push(""));
+  simpanData();
+  renderTabel();
+  document.getElementById("namaPenilaian").value = "";
+}
+
+function tambahPertemuan() {
+  if (!kelasAktif) return alert("Pilih kelas dulu!");
+  const nama = document.getElementById("namaPertemuan").value.trim();
+  if (!nama) return alert("Masukkan nama pertemuan!");
+  const data = semuaData[kelasAktif];
+  data.pertemuan.push(nama);
+  data.siswa.forEach(s => s.absen.push(""));
+  simpanData();
+  renderTabel();
+  document.getElementById("namaPertemuan").value = "";
+}
+
+function editNama(i, val) { semuaData[kelasAktif].siswa[i].nama = val; simpanData(); }
+function editNilai(i, j, val) { semuaData[kelasAktif].siswa[i].nilai[j] = val; simpanData(); }
+function editAbsensi(i, j, val) { semuaData[kelasAktif].siswa[i].absen[j] = val; simpanData(); }
+
+function hapusSiswa(i) {
+  if (confirm("Hapus siswa ini?")) {
+    semuaData[kelasAktif].siswa.splice(i, 1);
+    simpanData();
+    renderTabel();
+  }
+}
+function hapusPenilaian(i) {
+  if (confirm("Hapus kolom penilaian ini?")) {
+    const d = semuaData[kelasAktif];
+    d.penilaian.splice(i, 1);
+    d.siswa.forEach(s => s.nilai.splice(i, 1));
+    simpanData(); renderTabel();
+  }
+}
+function hapusPertemuan(i) {
+  if (confirm("Hapus kolom pertemuan ini?")) {
+    const d = semuaData[kelasAktif];
+    d.pertemuan.splice(i, 1);
+    d.siswa.forEach(s => s.absen.splice(i, 1));
+    simpanData(); renderTabel();
+  }
+}
+function resetData() {
+  if (!kelasAktif) return;
+  if (confirm("Hapus semua data di kelas ini?")) {
+    semuaData[kelasAktif] = { siswa: [], penilaian: [], pertemuan: [] };
+    simpanData();
+    renderTabel();
+  }
+}
+
+// 📥 Import Excel
+function importExcel() {
+  if (!kelasAktif) return alert("Pilih kelas dulu!");
+  const file = document.getElementById("fileExcel").files[0];
+  if (!file) return alert("Pilih file Excel dulu!");
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const workbook = XLSX.read(e.target.result, { type: "binary" });
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    const dataExcel = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+    const siswaBaru = dataExcel.slice(1).map(row => row[0]).filter(Boolean);
+
+    const d = semuaData[kelasAktif];
+    siswaBaru.forEach(nama => {
+      d.siswa.push({ nama, nilai: Array(d.penilaian.length).fill(""), absen: Array(d.pertemuan.length).fill("") });
+    });
+
+    simpanData();
+    renderTabel();
+    alert("Data siswa berhasil diimpor!");
+  };
+  reader.readAsBinaryString(file);
+}
+
+// 💾 Export ke Excel
+function exportExcel() {
+  if (!kelasAktif) return alert("Pilih kelas dulu!");
+  const d = semuaData[kelasAktif];
+  let header = ["Nama Siswa", ...d.penilaian, ...d.pertemuan];
+  let rows = d.siswa.map(s => [s.nama, ...s.nilai, ...s.absen]);
+  const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, kelasAktif);
+  XLSX.writeFile(wb, `Laporan_${kelasAktif}.xlsx`);
+}
+
+renderKelas();
+</script>
+</body>
+</html>
